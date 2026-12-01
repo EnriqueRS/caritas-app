@@ -257,16 +257,13 @@ function crySound() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') audioCtx.resume();
     const t0 = audioCtx.currentTime;
-    // ola 1: tres sollosos, uno un pelín más agudo que el anterior
+    // ola 1: dos sollosos, uno un pelín más agudo que el anterior
     sollozo(t0, 520, 0.38, 0.13);
-    sollozo(t0 + 0.55, 580, 0.4, 0.14);
-    sollozo(t0 + 1.15, 640, 0.42, 0.15);
-    // pausa entrecortada (respiración)
-    // ola 2: dos sollosos más graves, ya quejándose
-    sollozo(t0 + 2.1, 540, 0.45, 0.12);
-    sollozo(t0 + 2.75, 500, 0.5, 0.11);
-    // protesta final más larga y quejumbrosa
-    sollozo(t0 + 3.6, 610, 0.75, 0.12);
+    sollozo(t0 + 0.55, 620, 0.4, 0.14);
+    // ola 2: un sollozo más grave, ya quejándose
+    sollozo(t0 + 1.35, 540, 0.45, 0.12);
+    // protesta final más cortita
+    sollozo(t0 + 2.2, 610, 0.55, 0.12);
   } catch (e) { /* sin audio disponible: se pierde el llanto, no la marca */ }
 }
 
